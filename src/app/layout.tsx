@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Gewenbo", url: "https://psyverse.fun" }],
   alternates: { canonical: "/", languages: { en: "/", "zh-CN": "/", "x-default": "/" } },
   openGraph: {
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Beverage Engine · 饮料引擎 — The civilization of drinks: 17 bilingual chapters from water, tea, coffee, cocoa, ferments and spirits to soft, energy and functional drinks, the chemistry of flavor, the biology of taste, trade economics and the future — with an interactive Drink Genome, a Beverage Atlas and a four-lens AI guide" }],
     title: TITLE_EN,
     description:
       "Water · tea · coffee · cocoa · wine · beer · spirits · soft · energy · functional. A bilingual civilization-scale atlas of every drink humanity has made — with an interactive Drink Genome and Beverage Atlas.",
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
     alternateLocale: ["zh_CN"],
   },
   twitter: {
+    images: ["/twitter-image.png"],
     card: "summary_large_image",
     title: TITLE_EN,
     description: "Tea · coffee · wine · chemistry · taste · trade · future. The civilization of drinks, told bilingually — with a Drink Genome and a Beverage Atlas.",
