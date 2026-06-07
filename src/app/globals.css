@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a0705;
+  --gold: #e3b341;
+  --tea: #4fa86b;
+  --coffee: #c9863f;
+  --wine: #b23a5b;
+  --water: #3aa8b8;
+  --cream: #ede3d2;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+body {
+  background-color: #0a0705;
+  background-image:
+    radial-gradient(ellipse 1100px 620px at 12% -10%, rgba(227, 179, 65, 0.13), transparent 60%),
+    radial-gradient(ellipse 980px 560px at 92% 2%, rgba(178, 58, 91, 0.10), transparent 62%),
+    radial-gradient(ellipse 1280px 760px at 50% 122%, rgba(58, 168, 184, 0.09), transparent 60%);
+  font-family: "Spectral", ui-serif, Georgia, serif;
+  letter-spacing: 0.002em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(227, 179, 65, 0.32); color: #f7f1e6; }
+
+/* editorial display serif — National Geographic gravity */
+.display { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 600; letter-spacing: -0.012em; }
+.zh { font-family: "Noto Serif SC", serif; font-weight: 500; letter-spacing: 0; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.28em; text-transform: uppercase; font-size: 0.62rem; color: #f0c860;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.sans { font-family: "Manrope", ui-sans-serif, system-ui, sans-serif; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* luminous liquid text — light through a glass */
+.gold-text {
+  color: #f6dc94;
+  text-shadow: 0 0 24px rgba(227, 179, 65, 0.55), 0 0 70px rgba(194, 148, 31, 0.28);
+}
+.tea-text { color: #9bd9a8; text-shadow: 0 0 22px rgba(79, 168, 107, 0.5); }
+.coffee-text { color: #f0c98a; text-shadow: 0 0 22px rgba(201, 134, 63, 0.5); }
+.wine-text { color: #e591a8; text-shadow: 0 0 22px rgba(178, 58, 91, 0.5); }
+.water-text { color: #9fe0e8; text-shadow: 0 0 22px rgba(58, 168, 184, 0.5); }
+
+/* glass panel — frosted vessel floating over the dark */
+.glass {
+  background: linear-gradient(155deg, rgba(38, 28, 18, 0.62), rgba(12, 9, 6, 0.92));
+  border: 1px solid rgba(246, 220, 148, 0.12);
+  backdrop-filter: blur(11px);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.glass:hover { border-color: rgba(227, 179, 65, 0.4); box-shadow: 0 0 44px -16px rgba(227, 179, 65, 0.5); }
+
+/* vessel panel — a sharper museum-label surface */
+.vessel {
+  background: linear-gradient(180deg, rgba(22, 16, 10, 0.92), rgba(12, 9, 6, 0.97));
+  border: 1px solid rgba(246, 220, 148, 0.14);
+  box-shadow: inset 0 1px 0 rgba(246, 220, 148, 0.06);
+}
+
+/* spectrum divider — tea → gold → wine */
+.rule-liquid {
+  background: linear-gradient(90deg, transparent, rgba(79,168,107,0.6) 16%, rgba(227,179,65,0.6) 50%, rgba(178,58,91,0.55) 84%, transparent);
+}
+
+/* faint cartographic grid — old atlas paper */
+.grid-map {
+  background-image:
+    linear-gradient(rgba(246, 220, 148, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 220, 148, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+.grid-fine {
+  background-image:
+    linear-gradient(rgba(246, 220, 148, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 220, 148, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* liquid flow — current along a trade route */
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.6s linear infinite; }
+
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse { animation: pulseGlow 2.6s ease-in-out infinite; }
+
+/* gentle bob — bubbles rising, leaves drifting */
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+/* rising bubble */
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 0.9; } 100% { transform: translateY(-130px); opacity: 0; } }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+/* scanning museum ticker */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker { animation: ticker 46s linear infinite; }
+
+/* slow swirl — liquid in a glass */
+@keyframes swirl { to { transform: rotate(360deg); } }
+.swirl { animation: swirl 26s linear infinite; transform-origin: center; }
+
+/* shimmer pass — light across a wet surface */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgba(246,220,148,0.45) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3.6s linear infinite;
+}
+
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #0a0705; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #2f2417, #41331f); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #c2941f; }
